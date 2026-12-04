@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: root123
       MYSQL_DATABASE: gestor_citas
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - nexyra_data:/var/lib/mysql
       - ./database/iniciar.sql:/docker-entrypoint-initdb.d/iniciar.sql
@@ -21,7 +21,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - DB_HOST=db
+      - DB_NAME=gestor_citas
+      - DB_USER=root
+      - DB_PASS=root123
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
 volumes:

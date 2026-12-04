@@ -1,54 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package gestor_citas.coneccion;
 import java.sql.Connection;
-import java.sql.SQLDataException;
-import java.sql.*;
+import java.sql.SQLException;
 import java.sql.DriverManager;
-/**
- *
- * @author yasepbrinez
- */
 public class coneccion {
-    private static final String url ="jdbc:mysql://localhost/sistema_citas";
-    public static final String usu ="yasepdejesusb@gmail.com";
-    public static final String pw ="yulisa250423";
-    
+    private static String getEnv(String k, String def) {
+        String v = System.getenv(k);
+        return (v != null && !v.isEmpty()) ? v : def;
+    }
+    private static final String HOST = getEnv("DB_HOST", "localhost");
+    private static final String DB = getEnv("DB_NAME", "gestor_citas");
+    private static final String url = "jdbc:mysql://" + HOST + ":3306/" + DB + "?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
+    public static final String usu = getEnv("DB_USER", "root");
+    public static final String pw = getEnv("DB_PASS", "root123");
     public static Connection run = null;
-    public static final Connection iniciar() throws SQLException{
-    
-        
+    public static final Connection iniciar() throws SQLException {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             run = DriverManager.getConnection(url, usu, pw);
-            System.out.println("conectado correcatamente...");
-            
+            System.out.println("conectado correctamente a " + url + " con usuario " + usu);
         } catch (ClassNotFoundException e) {
             System.err.println("error en la coneccion....");
         }
         return run;
-       
-    
     }
-    
-        public static boolean cerrar() {
-
+    public static boolean cerrar() {
         try {
-            if (run != null && !run.isClosed()) {
-                run.close();
-            }
-
+            if (run != null && !run.isClosed()) run.close();
             run = null;
             System.out.println("Conexión cerrada correctamente.");
-
             return true;
-
         } catch (SQLException e) {
-            System.err.println("Error al cerrar la conexión: "
-                    + e.getMessage());
-
+            System.err.println("Error al cerrar la conexión: " + e.getMessage());
             return false;
         }
     }

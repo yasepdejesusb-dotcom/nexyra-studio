@@ -1,0 +1,8 @@
+build/
+dist/
+nbproject/private/
+nbproject/genfiles.properties
+nbproject/build-impl.xml
+*.log
+*.class
+.DS_Store

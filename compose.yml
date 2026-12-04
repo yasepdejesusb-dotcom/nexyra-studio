@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: nexyra_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: sistema_citas
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - nexyra_data:/var/lib/mysql
+  app:
+    build: .
+    container_name: nexyra_app
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: sistema_citas
+      DB_USER: root
+      DB_PASS: 1234
+    network_mode: host
+volumes:
+  nexyra_data:

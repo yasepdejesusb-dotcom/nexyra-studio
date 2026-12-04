@@ -21,10 +21,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    environment:
-      - DISPLAY=:0
+    network_mode: host
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
-    network_mode: host
 volumes:
   nexyra_data:

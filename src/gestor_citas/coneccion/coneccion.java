@@ -14,14 +14,21 @@ public class coneccion {
     public static final String pw = getEnv("DB_PASS", "root123");
     public static Connection run = null;
     public static final Connection iniciar() throws SQLException {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            run = DriverManager.getConnection(url, usu, pw);
-            System.out.println("conectado correctamente a " + url + " con usuario " + usu);
-        } catch (ClassNotFoundException e) {
-            System.err.println("error en la coneccion....");
+        SQLException last = null;
+        for (int i = 1; i <= 15; i++) {
+            try {
+                Class.forName("com.mysql.cj.jdbc.Driver");
+                System.out.println("Intento " + i + " conectando a " + url);
+                run = DriverManager.getConnection(url, usu, pw);
+                System.out.println("conectado correctamente a " + url);
+                return run;
+            } catch (Exception e) {
+                System.out.println("Intento " + i + " fallo: " + e.getMessage() + " - reintentando en 3s...");
+                last = new SQLException(e);
+                try { Thread.sleep(3000); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+            }
         }
-        return run;
+        throw last;
     }
     public static boolean cerrar() {
         try {
